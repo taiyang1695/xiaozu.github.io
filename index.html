@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>红脉智传——优绩主义思潮引领有效性研究简报</title>
+    <!-- 引入qrcode.js库 -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .section {
+            background: white;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-left: 5px solid #667eea;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .section h3 {
+            color: #764ba2;
+            font-size: 1.3em;
+            margin: 20px 0 15px 0;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+        
+        .evidence-box {
+            background: #f8f9fa;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .evidence-box.break {
+            border-left-color: #dc3545;
+        }
+        
+        .evidence-box.match {
+            border-left-color: #28a745;
+        }
+        
+        .media-text {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-style: italic;
+        }
+        
+        .student-text {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-style: italic;
+        }
+        
+        .analysis-text {
+            background: #f3e5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border: 2px solid #9c27b0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .stat-card .number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .stat-card .label {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+        
+        .image-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .conclusion-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+        
+        .download-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            margin: 10px;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .tag {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            margin: 2px;
+        }
+        
+        .tag-a {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+        
+        .tag-b {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+        
+        .tag-match {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .tag-break {
+            background: #f44336;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 标题部分 -->
+        <div class="header">
+            <h1>红脉智传</h1>
+            <div class="subtitle">青年媒体舆论引领优化研究 · 优绩主义思潮专题</div>
+            <div style="margin-top: 15px; font-size: 1em; opacity: 0.8;">
+                校园媒体反优绩主义话语与学生焦虑话语的交汇点与断裂点研究
+            </div>
+        </div>
+
+        <!-- 核心发现 -->
+        <div class="highlight-box">
+            <strong>核心发现：</strong>媒体话语在抽象价值层面与学生有交汇，但在具体生存层面断裂严重。初步统计显示，断裂点占60%，交汇点占20%，关联度低的占20%。
+        </div>
+
+        <!-- 研究概述 -->
+        <div class="section">
+            <h2>📊 研究概述</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="number">10</div>
+                    <div class="label">分析推文</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">45</div>
+                    <div class="label">学生留言</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">4</div>
+                    <div class="label">媒体话语框架</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">5</div>
+                    <div class="label">学生关切主题</div>
+                </div>
+            </div>
+            
+            <h3>数据来源</h3>
+            <table>
+                <tr>
+                    <th>类型</th>
+                    <th>来源</th>
+                    <th>数量</th>
+                </tr>
+                <tr>
+                    <td>高校公众号推文</td>
+                    <td>北京大学、清华大学、复旦大学等</td>
+                    <td>6篇</td>
+                </tr>
+                <tr>
+                    <td>新闻报道</td>
+                    <td>澎湃新闻、南方都市报等</td>
+                    <td>4篇</td>
+                </tr>
+                <tr>
+                    <td>学生留言</td>
+                    <td>知乎、小红书、论坛、社交媒体</td>
+                    <td>45条</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 匹配度矩阵 -->
+        <div class="section">
+            <h2>🔍 话语匹配度矩阵</h2>
+            <div class="image-container">
+                <img src="匹配度矩阵图.png" alt="匹配度矩阵图">
+            </div>
+            <div class="image-container">
+                <img src="匹配度统计图.png" alt="匹配度统计图">
+            </div>
+        </div>
+
+        <!-- 媒体话语框架 -->
+        <div class="section">
+            <h2>📢 媒体话语框架（A标签）</h2>
+            
+            <div class="evidence-box">
+                <h3><span class="tag tag-a">A1</span> 多元发展论</h3>
+                <div class="media-text">
+                    "不要把学生捆绑在成绩上"（北大生科院）<br>
+                    "给学生留出更多时间进行素质提升"（王世强）<br>
+                    "鼓励学生多元发展，注重综合素质"（甘阳）
+                </div>
+            </div>
+            
+            <div class="evidence-box">
+                <h3><span class="tag tag-a">A2</span> 心态调整论</h3>
+                <div class="media-text">
+                    "心不为形役，才能反身觅自由"（北大公众号）<br>
+                    "保持平稳心态，不要与他人比较"（浙大保研经验）<br>
+                    "就算拿了B，又有什么大不了的呢"（学生公众号）
+                </div>
+            </div>
+            
+            <div class="evidence-box">
+                <h3><span class="tag tag-a">A3</span> 制度改良论</h3>
+                <div class="media-text">
+                    "大一第一学期不计入GPA"（甘阳）<br>
+                    "降低本科毕业论文要求"（甘阳）<br>
+                    "推广等级制，降低竞争压力"（多所高校）
+                </div>
+            </div>
+            
+            <div class="evidence-box">
+                <h3><span class="tag tag-a">A4</span> 价值重塑论</h3>
+                <div class="media-text">
+                    "破除唯分数论，建立多元人才观"（专家观点）<br>
+                    "摆脱功利导向和优绩主义陷阱"（胡娟教授）<br>
+                    "大学不应像工厂，院系不应像车间"（甘阳）
+                </div>
+            </div>
+        </div>
+
+        <!-- 学生关切主题 -->
+        <div class="section">
+            <h2>💭 学生关切主题（B标签）</h2>
+            
+            <div class="evidence-box">
+                <h3><span class="tag tag-b">B1</span> 结构性资源稀缺</h3>
+                <div class="student-text">
+                    "保研名额太少，竞争太激烈"<br>
+                    "企业不看你多才多艺，看ranking"<br>
+                    "出国申请没有GPA会被拒绝"
+                </div>
+            </div>
+            
+            <div class="evidence-box">
+                <h3><span class="tag tag-b">B2</span> 同辈压力与排名焦虑</h3>
+                <div class="student-text">
+                    "人人都要升学，不问为什么"<br>
+                    "不读研就等于默认自己是失败者"<br>
+                    "反复对照自己和上岸top3的朋友"
+                </div>
+            </div>
+            
+            <div class="evidence-box">
+                <h3><span class="tag tag-b">B3</span> 规则不透明与不公</h3>
+                <div class="student-text">
+                    "保研规则完全不透明"<br>
+                    "被同学举报失去保研名额"<br>
+                    "走关系、挂名加分"
+                </div>
+            </div>
+            
+            <div class="evidence-box">
+                <h3><span class="tag tag-b">B4</span> 生存现实压力</h3>
+                <div class="student-text">
+                    "读了研反而找不到本科能找到的工作"<br>
+                    "实习经历比成绩更重要"<br>
+                    "考研失败就来不及准备"
+                </div>
+            </div>
+            
+            <div class="evidence-box">
+                <h3><span class="tag tag-b">B5</span> 身心健康问题</h3>
+                <div class="student-text">
+                    "甲状腺结节、乳腺结节，长期气郁"<br>
+                    "一躺下大脑就浮现Excel表格算分，一两个小时都睡不着"<br>
+                    "强烈的羞耻感和不安全感"
+                </div>
+            </div>
+        </div>
+
+        <!-- 断裂点证据 -->
+        <div class="section">
+            <h2>⚠️ 主要断裂点证据</h2>
+            
+            <div class="evidence-box break">
+                <h3><span class="tag tag-break">断裂点1</span> 抽象vs具体</h3>
+                <div class="media-text">
+                    <strong>媒体话语：</strong>"一门课程，如果能考到85分以上，从知识掌握上已经足够好了，没有必要再花很大的精力达到95分以上。"（王世强，北大生科院）
+                </div>
+                <div class="student-text">
+                    <strong>学生反馈：</strong>"企业不看你多才多艺，看ranking""读了研反而找不到本科能找到的工作"
+                </div>
+                <div class="analysis-text">
+                    <strong>分析：</strong>媒体关注知识掌握的抽象价值，学生关注就业竞争力的具体生存问题。媒体强调"足够好"，但学生知道现实中"排名"才是关键。
+                </div>
+            </div>
+            
+            <div class="evidence-box break">
+                <h3><span class="tag tag-break">断裂点2</span> 个人vs结构</h3>
+                <div class="media-text">
+                    <strong>媒体话语：</strong>"心不为形役，才能反身觅自由"（北大公众号文章）
+                </div>
+                <div class="student-text">
+                    <strong>学生反馈：</strong>"保研规则完全不透明""被同学举报失去保研名额""走关系、挂名加分"
+                </div>
+                <div class="analysis-text">
+                    <strong>分析：</strong>媒体将问题个人化（调整心态），学生指向结构性问题（规则不公、资源稀缺）。个人心态调整无法解决制度性问题。
+                </div>
+            </div>
+            
+            <div class="evidence-box break">
+                <h3><span class="tag tag-break">断裂点3</span> 理想vs现实</h3>
+                <div class="media-text">
+                    <strong>媒体话语：</strong>"就算拿了B，又有什么大不了的呢"（学生公众号文章）
+                </div>
+                <div class="student-text">
+                    <strong>学生反馈：</strong>"不读研就等于默认自己是失败者"
+                </div>
+                <div class="analysis-text">
+                    <strong>分析：</strong>媒体描绘理想状态（成绩不重要），学生面对残酷现实（学历内卷）。理想和现实之间存在巨大鸿沟。
+                </div>
+            </div>
+        </div>
+
+        <!-- 交汇点证据 -->
+        <div class="section">
+            <h2>✅ 主要交汇点证据</h2>
+            
+            <div class="evidence-box match">
+                <h3><span class="tag tag-match">交汇点1</span> 心理健康关注</h3>
+                <div class="media-text">
+                    <strong>媒体话语：</strong>"内卷导致师生关系、同学关系紧张，甚至引发焦虑、自卑等一系列心理问题"
+                </div>
+                <div class="student-text">
+                    <strong>学生反馈：</strong>"甲状腺结节、乳腺结节，原因是长期气郁""一躺下大脑就自动浮现Excel表格算分，一两个小时都睡不着"
+                </div>
+                <div class="analysis-text">
+                    <strong>分析：</strong>双方都认识到优绩主义对心理健康的危害，这是媒体和学生的共识领域。
+                </div>
+            </div>
+            
+            <div class="evidence-box match">
+                <h3><span class="tag tag-match">交汇点2</span> 多元价值认同</h3>
+                <div class="media-text">
+                    <strong>媒体话语：</strong>"大学不应像工厂，要培养多向度的人"（甘阳）
+                </div>
+                <div class="student-text">
+                    <strong>学生反馈：</strong>"为什么要读研呢？心中疑惑但不知如何询问"
+                </div>
+                <div class="analysis-text">
+                    <strong>分析：</strong>都质疑单一的"唯成绩论"价值体系，认同应该有多元的成才路径。
+                </div>
+            </div>
+        </div>
+
+        <!-- 研究结论 -->
+        <div class="section">
+            <h2>🎯 研究结论</h2>
+            
+            <div class="conclusion-box">
+                <h3>初步发现</h3>
+                <p><strong>媒体话语在抽象价值层面与学生有交汇，但在具体生存层面断裂严重。</strong></p>
+                
+                <h3>具体表现</h3>
+                <ul style="margin: 15px 0; padding-left: 20px;">
+                    <li><strong>交汇领域：</strong>心理健康、多元价值认同</li>
+                    <li><strong>断裂领域：</strong>抽象vs具体、个人vs结构、理想vs现实、制度设计vs实际执行</li>
+                    <li><strong>断裂比例：</strong>约60%的话语存在断裂</li>
+                    <li><strong>交汇比例：</strong>约20%的话语存在交汇</li>
+                    <li><strong>关联度低：</strong>约20%的话语关联度低</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 对红脉智传项目的建议 -->
+        <div class="section">
+            <h2>💡 对"红脉智传"项目的技术路径建议</h2>
+            
+            <div class="evidence-box">
+                <h3>🔄 技术路径1：话语转译</h3>
+                <div class="analysis-text">
+                    <ul>
+                        <li>将"官方话"翻译成"青年话"</li>
+                        <li>用具体案例替代抽象说教</li>
+                        <li>用学生语言讲述官方理念</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="evidence-box">
+                <h3>🏗️ 技术路径2：结构性回应</h3>
+                <div class="analysis-text">
+                    <ul>
+                        <li>不只谈心态调整，更要回应资源分配</li>
+                        <li>不只谈多元发展，更要解决保研机制</li>
+                        <li>不只谈理想状态，更要面对现实困境</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="evidence-box">
+                <h3>📈 技术路径3：真实故事放大</h3>
+                <div class="analysis-text">
+                    <ul>
+                        <li>放大那些"放弃保研也过得很好"的案例</li>
+                        <li>放大那些"多元发展成功就业"的故事</li>
+                        <li>用真实案例替代空洞说教</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 下载部分 -->
+        <div class="section">
+            <h3>📥 下载研究资料</h3>
+            <p>获取完整的研究数据和分析文档</p>
+            <a href="优绩主义研究分析.md" class="download-btn">📄 下载完整分析报告</a>
+            <a href="原始数据资料合集.md" class="download-btn">📊 下载原始数据资料合集</a>
+        </div>
+
+        <!-- 扫码访问部分 -->
+        <div class="section">
+            <h3>📱 扫码访问网站</h3>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div id="qrcode" style="margin-bottom: 15px;"></div>
+                <p>使用手机扫码访问本网站</p>
+                <p style="font-size: 0.9em; color: #666;">提示：请将下方的URL替换为您实际的公网访问地址</p>
+                <input type="text" id="website-url" value="http://localhost:8000" style="width: 300px; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px;" readonly>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="footer">
+            <p>研究完成时间：2025年12月 | 研究方法：文本分析、标签编码、匹配度评分</p>
+            <p>数据来源：高校公众号、新闻报道、社交媒体、学生论坛</p>
+        </div>
+    </div>
+
+    <script>
+        // 生成二维码
+        function generateQRCode(url) {
+            const qrcodeElement = document.getElementById('qrcode');
+            qrcodeElement.innerHTML = ''; // 清空之前的二维码
+            
+            new QRCode(qrcodeElement, {
+                text: url,
+                width: 200,
+                height: 200,
+                colorDark: "#000000",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        }
+
+        // 页面加载完成后生成二维码
+        document.addEventListener('DOMContentLoaded', function() {
+            const url = document.getElementById('website-url').value;
+            generateQRCode(url);
+        });
+
+        // 添加URL编辑功能
+        document.getElementById('website-url').addEventListener('click', function() {
+            this.readOnly = false;
+            this.style.backgroundColor = '#fff9c4';
+        });
+
+        document.getElementById('website-url').addEventListener('blur', function() {
+            this.readOnly = true;
+            this.style.backgroundColor = '#fff';
+            // 更新二维码
+            generateQRCode(this.value);
+        });
+
+        document.getElementById('website-url').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                this.blur();
+            }
+        });
+    </script>
+</body>
+</html>
